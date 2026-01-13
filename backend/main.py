@@ -1,6 +1,5 @@
 import os
 import asyncio
-import orjson
 from typing import Any, Dict, List, Optional
 
 import httpx
