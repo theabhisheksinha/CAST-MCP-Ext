@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architectural Intelligence Agent</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <div class="h-screen flex flex-col">
+    <header class="p-3 border-b bg-white flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="h-8 w-8 rounded bg-indigo-600"></div>
+        <h1 class="text-lg font-semibold">Architectural Intelligence Agent</h1>
+      </div>
+      <button id="settingsBtn" class="px-3 py-1.5 text-sm rounded bg-gray-100 hover:bg-gray-200">Settings</button>
+    </header>
+    <div class="flex-1 grid grid-rows-[auto,1fr,auto]">
+      <div class="p-3 bg-white border-b">
+        <div class="flex gap-2">
+          <button data-trigger="HLD" class="quick px-3 py-1.5 rounded bg-indigo-600 text-white">Generate HLD</button>
+          <button data-trigger="LLD" class="quick px-3 py-1.5 rounded bg-indigo-600 text-white">Generate LLD</button>
+          <button data-trigger="BRD" class="quick px-3 py-1.5 rounded bg-indigo-600 text-white">Generate BRD</button>
+        </div>
+      </div>
+      <div id="chat" class="overflow-y-auto p-3 space-y-4"></div>
+      <div class="p-3 bg-white border-t">
+        <div class="flex gap-2">
+          <input id="prompt" class="flex-1 border rounded px-3 py-2" placeholder="Ask the agent" />
+          <button id="sendBtn" class="px-4 py-2 rounded bg-indigo-600 text-white">Send</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="settings" class="fixed inset-0 bg-black/30 hidden">
+      <div class="bg-white rounded shadow max-w-lg w-full mx-auto mt-20 p-4 space-y-3">
+        <h2 class="text-lg font-semibold">Settings</h2>
+        <label class="block">
+          <span class="text-sm">Backend URL</span>
+          <input id="backendUrl" class="w-full border rounded px-3 py-2" placeholder="http://localhost:8000" />
+        </label>
+        <label class="block">
+          <span class="text-sm">Model</span>
+          <select id="model" class="w-full border rounded px-3 py-2">
+            <option value="gemini-1.5-pro">Gemini 1.5 Pro</option>
+            <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="text-sm">Default Application</span>
+          <input id="application" class="w-full border rounded px-3 py-2" placeholder="Shopizer" />
+        </label>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="saveSettings" class="px-3 py-1.5 rounded bg-indigo-600 text-white">Save</button>
+          <button id="closeSettings" class="px-3 py-1.5 rounded bg-gray-200">Close</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

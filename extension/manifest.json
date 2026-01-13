@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Architectural Intelligence Agent",
+  "version": "0.1.0",
+  "description": "Side panel agent connected to CAST Imaging MCP and Gemini.",
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Architectural Intelligence Agent"
+  }
+}
